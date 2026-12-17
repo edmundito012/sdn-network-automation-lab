@@ -1,0 +1,13 @@
+test_archived_evidence (test_logic.LogicTests.test_archived_evidence) ... ok
+test_policy_all_pairs (test_logic.LogicTests.test_policy_all_pairs) ... ok
+test_policy_asymmetric (test_logic.LogicTests.test_policy_asymmetric) ... ok
+test_same_switch_and_directed (test_logic.LogicTests.test_same_switch_and_directed) ... ok
+test_source_syntax (test_logic.LogicTests.test_source_syntax) ... ok
+test_spine_failover_and_isolation (test_logic.LogicTests.test_spine_failover_and_isolation) ... ok
+test_topology_host_ports_and_link_counts (test_logic.LogicTests.test_topology_host_ports_and_link_counts) ... ok
+test_tree_path_and_failure (test_logic.LogicTests.test_tree_path_and_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK

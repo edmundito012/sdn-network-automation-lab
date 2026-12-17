@@ -1,0 +1,19 @@
+name: Offline validation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m controller.report
+      - run: docker compose config -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-model-results
+          path: results/generated/

@@ -1,0 +1,16 @@
+{
+  "kind": "offline_model_prediction",
+  "directed_pairs": 90,
+  "allow": 67,
+  "drop": 23,
+  "spine_path_before": [
+    6,
+    1,
+    10
+  ],
+  "spine_path_after_one_link_failure": [
+    6,
+    2,
+    10
+  ]
+}

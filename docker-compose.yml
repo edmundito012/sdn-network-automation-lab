@@ -1,0 +1,30 @@
+services:
+  ryu:
+    build: ./ryu
+    working_dir: /opt/lab
+    volumes:
+      - ./controller:/opt/lab/controller:ro
+    command: ["ryu-manager", "--observe-links", "--ofp-tcp-listen-port", "6653", "controller/${CONTROLLER_APP:-Firewall_SpineLeaf.py}"]
+    ports:
+      - "127.0.0.1:8890:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/stats/switches', timeout=2).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  mininet:
+    build: ./mininet
+    privileged: true
+    environment:
+      CONTROLLER_IP: ryu
+      CONTROLLER_PORT: "6653"
+    depends_on:
+      ryu:
+        condition: service_healthy
+    volumes:
+      - ./topologies:/opt/lab/topologies:ro
+      - ./controller:/opt/lab/controller:ro
+      - ./results/generated:/opt/lab/results/generated
+      - /lib/modules:/lib/modules:ro
+    stdin_open: true
+    tty: true

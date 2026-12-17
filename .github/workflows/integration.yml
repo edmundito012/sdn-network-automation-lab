@@ -1,0 +1,31 @@
+name: Manual Mininet integration
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  emulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: Firewall_Arbol.py
+            topology: tree
+          - app: Firewall_SpineLeaf.py
+            topology: spineleaf
+    env:
+      CONTROLLER_APP: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo modprobe openvswitch
+      - run: mkdir -p results/generated && docker compose build
+      - run: docker compose up -d ryu
+      - run: docker compose run --rm mininet python3 -m topologies.verify --topology ${{ matrix.topology }} --mode firewall
+      - if: always()
+        run: docker compose logs --no-color && docker compose down
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulation-${{ matrix.topology }}
+          path: results/generated/
