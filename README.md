@@ -54,10 +54,10 @@ Repeat with `Firewall_Arbol.py` / `--topology tree`. For unrestricted routing us
 ## Archived experimental evidence
 The two supplied UDP CSVs each report **90/90 matching directed decisions**, including 67 allowed and 23 denied. Each row has been independently checked against the policy, including all unique directed pairs. The original academic report also describes ICMP round-trip success: 50/90 under the asymmetric firewall and 90/90 before filtering. The original report describes spine-leaf alternate-path recovery after a partial failure and loss on full leaf isolation.
 
-These are historical lab results, not current live tests. The newly added offline tests validate BFS and policy decisions; actual Docker/OpenFlow integration must still be verified on a supported host. The project is not a production firewall or a throughput benchmark.
+These are historical lab results, not current live tests. The newly added offline tests validate BFS and policy decisions; both firewall topologies passed the manual Docker/Mininet integration workflow on GitHub Actions (18 December 2026). The project is not a production firewall or a throughput benchmark.
 
 ## CI / Security
-GitHub Actions runs offline checks and uploads model results. Manual integration workflow builds images and runs both firewall topologies on a compatible Linux runner; it is unverified until executed. Ryu 4.34 and its Python 3.8 stack are legacy; use only for isolated academic reproduction. See [publication review](docs/PUBLICATION.md).
+GitHub Actions runs offline checks and uploads model results. Manual integration workflow builds images and runs both firewall topologies on a compatible Linux runner; both integration jobs passed; see [GitHub Actions](https://github.com/edmundito012/sdn-network-automation-lab/actions). Ryu 4.34 and its Python 3.8 stack are legacy; use only for isolated academic reproduction. See [publication review](docs/PUBLICATION.md).
 
 ## Authorship
-Academic lab project adapted for a professional portfolio. Ryu/Mininet are external dependencies. Instructor starter files and original GUI assets are excluded. Publication of academic adaptations and licensing are pending confirmation; no blanket project license granted.
+Academic lab project adapted for a professional portfolio. Ryu/Mininet are external dependencies. Instructor starter files and original GUI assets are excluded. The author confirmed ownership of the retained router/firewall and topology implementations and authorized their publication. No blanket project license is granted.
